@@ -226,7 +226,7 @@ def generate_mjpeg(frame_queue):
                b'Content-Type: image/jpeg\r\n\r\n' + frame_bytes + b'\r\n')
 
 @app.route('/stream_mjpeg')
-def stream_mjpeg()
+def stream_mjpeg():
     return Response(generate_mjpeg(frame_queue),
                     mimetype='multipart/x-mixed-replace; boundary=frame')
 
