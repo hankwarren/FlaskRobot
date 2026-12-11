@@ -9,7 +9,6 @@ from app.forms import LoginForm, RegistrationForm, EditProfileForm
 from app.forms import EmptyForm, TripForm, ResetPasswordRequestForm, ResetPasswordForm
 from app.models import Trip
 from datetime import datetime, timezone
-import jsonify
 
 
 @app.before_request
