@@ -9,6 +9,8 @@ from app.forms import LoginForm, RegistrationForm, EditProfileForm
 from app.forms import EmptyForm, TripForm, ResetPasswordRequestForm, ResetPasswordForm
 from app.models import Trip
 from datetime import datetime, timezone
+import jsonify
+
 
 @app.before_request
 def before_request():
@@ -214,3 +216,33 @@ def explore():
         if trips.has_prev else None
     return render_template("index.html", title='Explore', trips=trips.items,
                            next_url=next_url, prev_url=prev_url)
+
+
+
+def generate_mjpeg(frame_queue):
+    while True:
+        frame_bytes = frame_queue.get()
+        yield(b'--frame\r\n'
+               b'Content-Type: image/jpeg\r\n\r\n' + frame_bytes + b'\r\n')
+
+@app.route('/stream_mjpeg')
+def stream_mjpeg()
+    return Response(generate_mjpeg(frame_queue),
+                    mimetype='multipart/x-mixed-replace; boundary=frame')
+
+
+@app.route('/servo/<servoname>', methods=['POST'])
+def set_servo(servoname):
+    data = request.get_json()
+    angle = data.get('angle', 0)
+    
+    q = servo_queue
+    # Flush older unexecuted commands so the servo moves to the most recent slider position
+    while not q.empty():
+        try:
+            q.get_nowait()
+        except mp.queues.Empty:
+            break
+            
+    q.put(angle)
+    return jsonify({"status": "ok", "angle": angle})
