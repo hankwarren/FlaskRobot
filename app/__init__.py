@@ -3,6 +3,7 @@ from config import Config
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
 from flask_login import LoginManager
+from flask_moment import Moment
 import logging
 from logging.handlers import SMTPHandler, RotatingFileHandler
 import os
@@ -24,6 +25,8 @@ login.login_view = 'login'
 frame_queue = mp.Queue(maxsize=1)
 servo_queue = mp.Queue(maxsize=5)
 ranger_queue = mp.Queue(maxsize=5)
+
+moment = Moment(app)
 
 
 if not app.debug:
