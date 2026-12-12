@@ -1,17 +1,19 @@
-from gpiozero import AngularServo
+import time
+from adafruit_servokit import ServoKit
+import multiprocessing as mp
 
 def servo_worker(servo_queue, stop_event):
-       # Initialize servo on GPIO 18 (Adjust pin and pulse widths for your specific servo)
-    servo = AngularServo(18, min_angle=-90, max_angle=90, min_pulse_width=0.0005, max_pulse_width=0.0025)
-    servo.angle = 0
+    kit = ServoKit(channels=16)
 
     try:
         while not stop_event.is_set():
             try:
-                # Wait briefly for a new angle command
-                angle = servo_queue.get(timeout=0.1)
-                servo.angle = max(-90, min(90, angle))  # Clamp between -90 and 90
+                # no timeout needed, just wait for something to happen
+                # expect a json thing: { "servo":: <n>, "angle": <angle> }
+                angle = servo_queue.get()
+
+                kit.servo[0].angle = max(0, min(180, angle))  # Clamp between 0 and 180
             except mp.queues.Empty:
                 continue
     finally:
-        servo.detach()
+        kit.servo[0].angle = 90  # Reset to neutral position on exit    

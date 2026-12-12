@@ -1,3 +1,7 @@
+from picamera2 import Picamera2
+import cv2
+
+
 def camera_worker(frame_queue, stop_event):
     picam2 = Picamera2()
     config = picam2.create_video_configuration(main={"size": (640, 480), "format": "RGB888"})

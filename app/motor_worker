@@ -1,2 +1,24 @@
-def motor_worker():
-    pass
+import multiprocessing as mp
+
+
+def motor_worker(motor_queue, stop_event):
+    try:
+        while not stop_event.is_set():
+            try:
+                # Wait for a command from the motor_queue
+                command = motor_queue.get(timeout=1)  # Adjust timeout as needed
+
+                # Process the command (this is a placeholder, implement your motor control logic)
+                process_motor_command(command)
+
+            except mp.queues.Empty:
+                continue  # No command received, continue waiting
+    finally:
+        # Clean up any resources if necessary
+        pass    
+
+# control the L298N
+def process_motor_command(command):
+    # Placeholder function to process motor commands
+    # Implement your motor control logic here based on the command received
+    print(f"Processing motor command: {command}")

@@ -7,6 +7,7 @@ from flask_moment import Moment
 import logging
 from logging.handlers import SMTPHandler, RotatingFileHandler
 import os
+import threading
 import cv2
 import multiprocessing as mp
 import numpy as np
@@ -25,6 +26,7 @@ login.login_view = 'login'
 frame_queue = mp.Queue(maxsize=1)
 servo_queue = mp.Queue(maxsize=5)
 ranger_queue = mp.Queue(maxsize=5)
+stop_event = threading.Event()
 
 moment = Moment(app)
 
