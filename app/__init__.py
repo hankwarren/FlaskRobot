@@ -21,6 +21,11 @@ migrate = Migrate(app, db)
 login = LoginManager(app)
 login.login_view = 'login'
 
+frame_queue = mp.Queue(maxsize=1)
+servo_queue = mp.Queue(maxsize=5)
+ranger_queue = mp.Queue(maxsize=5)
+
+
 if not app.debug:
     if app.config['MAIL_SERVER']:
         auth = None
