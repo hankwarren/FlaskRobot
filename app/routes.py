@@ -11,6 +11,9 @@ from app.models import Trip
 from datetime import datetime, timezone
 
 global frame_queue
+global servo_queue
+global ranger_queue
+global stop_event
 
 
 @app.before_request

@@ -24,9 +24,9 @@ login = LoginManager(app)
 login.login_view = 'login'
 
 global frame_queue
-global frame_queue
 global servo_queue
 global ranger_queue
+global stop_event
 
 stop_event = threading.Event()
 servo_queue = mp.Queue(maxsize=5)
