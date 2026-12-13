@@ -10,6 +10,8 @@ from app.forms import EmptyForm, TripForm, ResetPasswordRequestForm, ResetPasswo
 from app.models import Trip
 from datetime import datetime, timezone
 
+global frame_queue
+
 
 @app.before_request
 def before_request():
