@@ -10,10 +10,7 @@ from app.forms import EmptyForm, TripForm, ResetPasswordRequestForm, ResetPasswo
 from app.models import Trip
 from datetime import datetime, timezone
 
-global frame_queue
-global servo_queue
-global ranger_queue
-global stop_event
+
 
 
 @app.before_request
@@ -231,12 +228,16 @@ def generate_mjpeg(frame_queue):
 
 @app.route('/stream_mjpeg')
 def stream_mjpeg():
+    global frame_queue
+
     return Response(generate_mjpeg(frame_queue),
                     mimetype='multipart/x-mixed-replace; boundary=frame')
 
 
 @app.route('/servo/<servoname>', methods=['POST'])
 def set_servo(servoname):
+    global servo_queue
+
     data = request.get_json()
     angle = data.get('angle', 0)
     
