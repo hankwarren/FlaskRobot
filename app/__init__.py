@@ -23,10 +23,15 @@ migrate = Migrate(app, db)
 login = LoginManager(app)
 login.login_view = 'login'
 
-global frame_queue = mp.Queue(maxsize=1)
-global servo_queue = mp.Queue(maxsize=5)
-global ranger_queue = mp.Queue(maxsize=5)
-global stop_event = threading.Event()
+global frame_queue
+global frame_queue
+global servo_queue
+global ranger_queue
+
+stop_event = threading.Event()
+servo_queue = mp.Queue(maxsize=5)
+ranger_queue = mp.Queue(maxsize=5)
+stop_event = threading.Event()
 
 moment = Moment(app)
 
