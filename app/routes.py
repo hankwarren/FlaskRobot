@@ -1,4 +1,4 @@
-from flask import flash, render_template, request
+from flask import flash, render_template, request, Response, jsonify
 from flask import redirect, url_for
 from urllib.parse import urlsplit
 from flask_login import current_user, login_user, logout_user, login_required
@@ -9,6 +9,8 @@ from app.forms import LoginForm, RegistrationForm, EditProfileForm
 from app.forms import EmptyForm, TripForm, ResetPasswordRequestForm, ResetPasswordForm
 from app.models import Trip
 from datetime import datetime, timezone
+
+
 
 
 @app.before_request
@@ -226,12 +228,16 @@ def generate_mjpeg(frame_queue):
 
 @app.route('/stream_mjpeg')
 def stream_mjpeg():
+    global frame_queue
+
     return Response(generate_mjpeg(frame_queue),
                     mimetype='multipart/x-mixed-replace; boundary=frame')
 
 
 @app.route('/servo/<servoname>', methods=['POST'])
 def set_servo(servoname):
+    global servo_queue
+
     data = request.get_json()
     angle = data.get('angle', 0)
     
